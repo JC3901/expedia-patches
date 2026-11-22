@@ -1,7 +1,9 @@
 package app.jc3901.patches.expedia.privacy
 
 import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
+import app.jc3901.patches.expedia.shared.addSetting
 import app.jc3901.patches.expedia.shared.denyConsent
+import app.jc3901.patches.expedia.shared.patchSettingsPatch
 import app.morphe.patcher.patch.bytecodePatch
 
 @Suppress("unused")
@@ -16,7 +18,10 @@ val declineMarketingConsentPatch = bytecodePatch(
     category("Privacy")
     compatibleWith(COMPATIBILITY_EXPEDIA)
 
+    dependsOn(patchSettingsPatch)
+
     execute {
-        denyConsent(listOf("TARGETING"))
+        addSetting("decline_marketing")
+        denyConsent("decline_marketing", listOf("TARGETING"))
     }
 }

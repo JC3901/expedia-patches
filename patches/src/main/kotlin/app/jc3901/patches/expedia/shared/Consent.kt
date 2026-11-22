@@ -17,9 +17,9 @@ internal const val CONSENT_STATUS = "Lcom/expedia/platformfeatures/onetrust/Cons
  * had said no, the same as when you decline in the EU.
  *
  * All consent questions go through this one private method, so it covers the public
- * getConsentStatus and the app's other checks too.
+ * getConsentStatus and the app's other checks too. Only while the switch [key] is on.
  */
-internal fun BytecodePatchContext.denyConsent(categories: List<String>) {
+internal fun BytecodePatchContext.denyConsent(key: String, categories: List<String>) {
     val method = methodOf(PRIVACY_SDK, "getConsentStatus", listOf(CONSENT_CATEGORY, "Z"))
     val code = method.implementation ?: throw PatchException("$PRIVACY_SDK->getConsentStatus has no code")
     // this, category, oneTrustEnabled
@@ -34,6 +34,8 @@ internal fun BytecodePatchContext.denyConsent(categories: List<String>) {
     method.addInstructionsWithLabels(
         0,
         """
+            ${isOnSmali(key, 0)}
+            if-eqz v0, :original
             $checks
             goto :original
             :deny

@@ -1,7 +1,10 @@
 package app.jc3901.patches.expedia.screenshots
 
 import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.jc3901.patches.expedia.shared.SETTINGS
+import app.jc3901.patches.expedia.shared.addSetting
+import app.jc3901.patches.expedia.shared.patchSettingsPatch
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
@@ -55,16 +58,21 @@ val allowScreenshotsPatch = bytecodePatch(
     name = "Allow screenshots",
     description = "Lets you take screenshots and record the screen on checkout, payment and car rental pages, " +
             "which the app normally shows as a black image. Useful for keeping your own copy of a booking or " +
-            "a price.",
+            "a price. Can be switched off in Patch settings.",
     default = true
 ) {
     category("App")
     compatibleWith(COMPATIBILITY_EXPEDIA)
 
+    dependsOn(patchSettingsPatch)
+
     execute {
+        addSetting("allow_screenshots")
+
         // Screens with your card or booking details call Window.addFlags(FLAG_SECURE) (the web
         // checkout and the car rental pages, among others). Find every such call in the app and
-        // take FLAG_SECURE out of the flags it sets, leaving any other flags as they were.
+        // take FLAG_SECURE out of the flags it sets (while the switch is on), leaving any other
+        // flags as they were.
         val matches = mutableListOf<Pair<String, Method>>()
         classDefForEach { classDef ->
             classDef.methods.filter { it.hasSecureFlagCall() }.forEach { matches += classDef.type to it }
@@ -78,13 +86,19 @@ val allowScreenshotsPatch = bytecodePatch(
                     it.name == method.name && it.parameterTypes == method.parameterTypes &&
                             it.returnType == method.returnType
                 }
+                // From the end, so the indices still to come stay valid as code is added.
                 val instructions = mutableMethod.implementation!!.instructions
-                instructions.indices.filter { instructions[it].isWindowFlagsCall() }.forEach { callIndex ->
+                instructions.indices.filter { instructions[it].isWindowFlagsCall() }.reversed().forEach { callIndex ->
                     val constIndex = secureFlagConstant(instructions, callIndex) ?: return@forEach
-                    val constant = instructions[constIndex]
-                    val register = (constant as OneRegisterInstruction).registerA
-                    val flags = (constant as NarrowLiteralInstruction).narrowLiteral and FLAG_SECURE.inv()
-                    mutableMethod.replaceInstruction(constIndex, "const v$register, $flags")
+                    val register = (instructions[constIndex] as OneRegisterInstruction).registerA
+                    // Right after the constant: let the switch take FLAG_SECURE out of it.
+                    mutableMethod.addInstructions(
+                        constIndex + 1,
+                        """
+                            invoke-static/range { v$register .. v$register }, $SETTINGS->windowFlags(I)I
+                            move-result v$register
+                        """
+                    )
                 }
             }
         }

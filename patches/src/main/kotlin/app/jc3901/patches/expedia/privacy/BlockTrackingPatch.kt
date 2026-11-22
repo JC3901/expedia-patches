@@ -2,9 +2,12 @@ package app.jc3901.patches.expedia.privacy
 
 import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
 import app.jc3901.patches.expedia.shared.PRIVACY_SDK
+import app.jc3901.patches.expedia.shared.SETTINGS
+import app.jc3901.patches.expedia.shared.addSetting
+import app.jc3901.patches.expedia.shared.patchSettingsPatch
+import app.jc3901.patches.expedia.shared.returnEarlyIfOn
 import app.jc3901.patches.expedia.shared.denyConsent
 import app.jc3901.patches.expedia.shared.methodOf
-import app.jc3901.patches.expedia.shared.returnEarly
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -20,6 +23,8 @@ private val AD_PERMISSIONS = setOf(
 
 /** Google's data transport (Firelog) backend that uploads to firebaselogging-pa.googleapis.com. */
 private const val CCT_BACKEND = "backend:com.google.android.datatransport.cct.CctBackendFactory"
+
+private const val KEY = "block_tracking"
 
 private val blockTrackingResourcePatch = resourcePatch {
     execute {
@@ -75,46 +80,55 @@ val blockTrackingPatch = bytecodePatch(
     description = "Stops analytics and marketing trackers: AppsFlyer, Quantum Metric session recording, Datadog, " +
             "Firebase and Google Analytics, Crashlytics, Firebase Performance, Facebook app events and Google Engage. " +
             "Answers Expedia's \"performance\" and \"social media\" cookie questions with no, and removes the " +
-            "advertising ID permissions. Sign-in, payment and anti-fraud checks are left alone.",
+            "advertising ID permissions. Sign-in, payment and anti-fraud checks are left alone. Can be switched off " +
+            "in Patch settings (the Firebase switches and permissions stay as patched).",
     default = true
 ) {
     category("Privacy")
     compatibleWith(COMPATIBILITY_EXPEDIA)
 
-    dependsOn(blockTrackingResourcePatch)
+    dependsOn(blockTrackingResourcePatch, patchSettingsPatch)
 
     execute {
+        addSetting(KEY)
+
         // Expedia asks OneTrust before starting trackers (Quantum Metric and Firebase Analytics
         // check "performance"). Always answer no for "performance" and "social media".
         // "Targeting" (marketing) stays as you chose, because Expedia ties its push notifications
         // to it; the "Decline marketing consent" patch answers that one with no as well.
-        denyConsent(listOf("PERFORMANCE", "SOCIAL_MEDIA"))
+        denyConsent(KEY, listOf("PERFORMANCE", "SOCIAL_MEDIA"))
 
         // Ads personalisation (Google ad ID, ad services): never allowed.
-        methodOf(PRIVACY_SDK, "isAdvertisingAllowed").returnEarly()
+        methodOf(PRIVACY_SDK, "isAdvertisingAllowed").returnEarlyIfOn(KEY)
 
         // AppsFlyer (install attribution and marketing events, with your device ID as customer
         // ID): never set up or started. Deep links from AppsFlyer campaign links stop working.
-        methodOf("Lcom/expedia/analytics/appsflyer/AppsFlyerInitializer;", "initialize").returnEarly()
-        methodOf("Lcom/expedia/analytics/appsflyer/AppsFlyerInitializer;", "startSDK").returnEarly()
+        methodOf("Lcom/expedia/analytics/appsflyer/AppsFlyerInitializer;", "initialize").returnEarlyIfOn(KEY)
+        methodOf("Lcom/expedia/analytics/appsflyer/AppsFlyerInitializer;", "startSDK").returnEarlyIfOn(KEY)
 
         // Quantum Metric records your sessions (taps, scrolls, screens) for replay. Never start it,
         // whatever consent says.
-        methodOf("Lcom/expedia/bookings/appstartup/QuantumInitializer;", "startQuantum").returnEarly()
+        methodOf("Lcom/expedia/bookings/appstartup/QuantumInitializer;", "startQuantum").returnEarlyIfOn(KEY)
 
         // Datadog RUM and tracing (every screen, tap and network call, tagged with your device ID).
         // Without its SDK set up, Datadog's calls do nothing.
-        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "initSdk").returnEarly()
-        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "enableRum").returnEarly()
-        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "enableTracing").returnEarly()
+        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "initSdk").returnEarlyIfOn(KEY)
+        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "enableRum").returnEarlyIfOn(KEY)
+        methodOf("Lcom/expedia/bookings/metrics/DatadogInitializer;", "enableTracing").returnEarlyIfOn(KEY)
 
         // Facebook SDK: it is still set up (for Facebook sign-in) but always as "not consented":
         // no automatic events, no advertiser ID, no deferred app links.
         methodOf("Lcom/expedia/bookings/account/FacebookInitializer;", "applyConsent", listOf("Z"))
-            .addInstructions(0, "const/4 p1, 0x0")
+            .addInstructions(
+                0,
+                """
+                    invoke-static { p1 }, $SETTINGS->facebookConsent(Z)Z
+                    move-result p1
+                """
+            )
 
         // Google Engage publishes your recent searches and trips to Google (Play Store and home
         // screen "continue" cards). Don't publish anything.
-        methodOf("Lcom/expedia/bookings/engagement/google/GoogleEngagePublishManager;", "initialize").returnEarly()
+        methodOf("Lcom/expedia/bookings/engagement/google/GoogleEngagePublishManager;", "initialize").returnEarlyIfOn(KEY)
     }
 }

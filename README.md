@@ -13,7 +13,12 @@ They:
   and calendar;
 - **allow screenshots** on checkout, payment and car rental pages, so you can keep your own copy of a price or a
   booking;
-- **take out the nags**: the Google Play rating prompt, the Play Store update prompt and the Qualtrics surveys.
+- **hide sponsored content**: the advertisers' banners, videos, galleries and listings on the home screen, on hotel
+  pages and in trip details;
+- **take out the nags**: the Google Play rating prompt, the Play Store update prompt, the "Turn on notifications"
+  banner and the Qualtrics surveys;
+- **a Patch settings screen inside the app** with a switch for each of these, so you can turn one off without
+  patching again.
 
 Works with Expedia **2026.46.0** on Android 10 or newer.
 
@@ -39,6 +44,25 @@ Works with Expedia **2026.46.0** on Android 10 or newer.
 6. Tap Install. If Google Play Protect says it hasn't seen the app before, tap **More details** and
    **Install without scanning**.
 
+## Patch settings
+
+Open **Account > Settings** in the patched app and tap the **⚙ Patch settings** button at the bottom right. It
+lists the patches you picked that can be switched on and off in the app:
+
+- Block tracking
+- Decline marketing consent (if you patched it in)
+- Hide sponsored content
+- Allow screenshots
+- Disable prompts
+- Hide surveys
+
+Tap **Restart app** after changing a switch: the patches act while the app starts, so a change applies after a
+restart. All switches start on.
+
+Some things can only be changed by patching again: patches you left out when patching, the permissions the
+patches removed, and the Firebase and Google Analytics switches in the app's manifest (part of Block tracking,
+which stay off even if you switch Block tracking off).
+
 ## Updating
 
 - **New patches:** when this repository has a new version, Morphe Manager shows an update for the source. Patch
@@ -56,9 +80,13 @@ Works with Expedia **2026.46.0** on Android 10 or newer.
 | Remove unneeded permissions | Yes | Removes phone state access. |
 | Remove microphone access | No | Removes the microphone permission. Voice features stop working. |
 | Remove calendar access | No | Removes calendar access. "Add to calendar" stops working. |
+| Hide sponsored content | Yes | Hides the ads on the home screen, on hotel and other product pages and in trip details. |
 | Allow screenshots | Yes | Allows screenshots and screen recording on the pages that block them. |
-| Disable rating and update prompts | Yes | No "Rate this app" prompt and no Play Store update prompt. |
+| Disable prompts | Yes | No "Rate this app" prompt, no Play Store update prompt and no "Turn on notifications" banner. |
 | Hide surveys | Yes | No Qualtrics feedback surveys. |
+
+The patches in the table with an in-app switch (all but the three permission patches) can be turned off in
+[Patch settings](#patch-settings).
 
 ### Block tracking
 
@@ -104,10 +132,24 @@ The web checkout, payments, flight checkout, activities checkout and car rental 
 secure, so screenshots and recordings come out black. The patch finds every place in the app that sets this flag
 and takes it out. Other window settings are left as they were.
 
-### Disable rating and update prompts
+### Hide sponsored content
 
-The Google Play "Rate this app" card never appears, and the app doesn't check the Play Store for updates. A
-patched app can't update from the Play Store anyway; update by patching a newer version.
+Expedia shows ads for its advertisers (hotels, tourist boards, airlines, car rental firms) as "sponsored" blocks.
+This patch hides:
+
+- on the **home screen**: the sponsored banner (marquee), the video showcase, the partner gallery and the
+  sponsored multi-listing ad;
+- on **hotel and other product pages**: the sponsored travel carousel, the contextual carousel and the partner
+  gallery. The page leaves these components out, as it does when Expedia switches them off;
+- in **trip details**: the partner gallery.
+
+Not yet: sponsored hotels inside the search results list (see [Not done yet](#not-done-yet)).
+
+### Disable prompts
+
+The Google Play "Rate this app" card never appears, the app doesn't check the Play Store for updates, and the
+"Turn on notifications" banner (shown again every 90 days) stays away. A patched app can't update from the Play
+Store anyway; update by patching a newer version.
 
 ### Hide surveys
 
@@ -127,10 +169,11 @@ make Expedia ask for extra verification (a code by email, or a captcha).
 
 ## Not done yet
 
-Expedia builds its search results and hotel pages from its servers (server-driven UI). Patches like these need
-testing on a phone first:
+Expedia builds its search results and hotel pages from its servers (server-driven UI). These need testing on a
+phone first:
 
-- hide sponsored hotels in search results and on the home screen;
+- hide sponsored hotels inside the search results list (Expedia's results code is obfuscated, so this needs a
+  phone to find and test);
 - hide scarcity and pressure messages ("Only 2 rooms left", "Booked 10 times today");
 - compare the price with the hotel's own website, and watch prices.
 
