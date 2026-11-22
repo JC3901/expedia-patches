@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (2026-11-22)
+
+### Bug fixes
+
+* "Continue with Google" did nothing on Android 14 and later: Expedia signs in with Google through Credential Manager, which on those versions only asks the system's credential services (where MicroG-RE can't answer). It now uses its Google Play services path, which goes to MicroG-RE.
+
 ## 1.3.0 (2026-11-22)
 
 ### New features

@@ -168,6 +168,27 @@ internal val gmsCoreSupportPatch = bytecodePatch {
                 addInstructions(0, "const/4 v0, 0x0\nreturn v0")
             }
 
+        // "Continue with Google" uses Credential Manager. On Android 14 and later it asks the
+        // system's credential services, where only the real Google Play services can answer,
+        // and a re-signed app gets nothing back (Expedia then silently does nothing). Say the
+        // system path isn't available: Credential Manager then falls back to its Google Play
+        // services path, which the strings above send to MicroG-RE.
+        val frameworkProviders = mutableListOf<String>()
+        classDefForEach { classDef ->
+            if (classDef.fields.any { it.type == "Landroid/credentials/CredentialManager;" } &&
+                classDef.methods.any { it.name == "isAvailableOnDevice" && it.returnType == "Z" }
+            ) frameworkProviders += classDef.type
+        }
+        if (frameworkProviders.size != 1) {
+            throw PatchException("Expected one Credential Manager framework provider, found ${frameworkProviders.size}")
+        }
+        mutableClassDefBy(frameworkProviders.single()).methods
+            .single { it.name == "isAvailableOnDevice" && it.parameterTypes.isEmpty() && it.returnType == "Z" }
+            .apply {
+                requireRegisters(1)
+                addInstructions(0, "const/4 v0, 0x0\nreturn v0")
+            }
+
         // Tell the user when MicroG-RE is missing.
         methodOf(APPLICATION, "onCreate", emptyList()).addInstruction(
             0,

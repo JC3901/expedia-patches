@@ -214,6 +214,8 @@ by mistake. What it does:
 
 - points the app's Google Play services calls, push messages (FCM) and permissions at MicroG-RE;
 - answers the app's "is genuine Google Play services installed?" check with yes;
+- makes "Continue with Google" use Credential Manager's Google Play services path (and so MicroG-RE) on Android
+  14 and later too, where it would otherwise only ask the system's credential services;
 - adds Expedia's package name and original signature for MicroG-RE to present to Google;
 - keeps MicroG-RE's maps from crashing when the app sets the map type or style again (adapted from the
   Booking.com patches);
@@ -263,7 +265,7 @@ bundle (with the `MORPHE_SIGNING_KEY` repository secret), creates a GitHub relea
 To test a bundle against an APKM with the [Morphe CLI](https://github.com/MorpheApp/morphe-cli):
 
 ```bash
-java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.3.0.mpp -o expedia-patched.apk expedia.apkm
+java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.3.1.mpp -o expedia-patched.apk expedia.apkm
 ```
 
 ## Credits and licence
