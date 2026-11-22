@@ -4,6 +4,7 @@ import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
@@ -104,12 +105,52 @@ internal fun MutableMethod.filterBooleanReturns(filter: String) {
     if (returns.isEmpty()) throw PatchException("$definingClass->$name has no return")
     returns.reversed().forEach { index ->
         val register = (instructions[index] as OneRegisterInstruction).registerA
+        // The return itself becomes the call, so branches that jump to the return go through it.
+        replaceInstruction(index, "invoke-static/range { v$register .. v$register }, $SETTINGS->$filter(Z)Z")
         addInstructions(
-            index,
+            index + 1,
             """
-                invoke-static/range { v$register .. v$register }, $SETTINGS->$filter(Z)Z
                 move-result v$register
+                return v$register
             """
         )
+    }
+}
+
+/**
+ * Passes every object this method returns through the extension's [filter] first, a static
+ * method of the settings class taking and returning [type] (as "Ljava/util/List;").
+ */
+internal fun MutableMethod.filterObjectReturns(filter: String, type: String) {
+    val instructions = implementation!!.instructions
+    val returns = instructions.indices.filter { instructions[it].opcode == Opcode.RETURN_OBJECT }
+    if (returns.isEmpty()) throw PatchException("$definingClass->$name has no return")
+    returns.reversed().forEach { index ->
+        val register = (instructions[index] as OneRegisterInstruction).registerA
+        // The return itself becomes the call, so branches that jump to the return go through it.
+        replaceInstruction(index, "invoke-static/range { v$register .. v$register }, $SETTINGS->$filter($type)$type")
+        addInstructions(
+            index + 1,
+            """
+                move-result-object v$register
+                check-cast v$register, $returnType
+                return-object v$register
+            """
+        )
+    }
+}
+
+private const val STOREFRONT_FACTORY = "Lcom/expedia/bookings/storefront/StorefrontItemFactoryImpl;"
+
+/**
+ * Lets the extension take cards out of the home screen (PatchSettings.filterHome): every card
+ * of the home screen comes from this one list. Shared by the patches that hide home cards.
+ */
+internal val homeCardsPatch = bytecodePatch {
+    compatibleWith(COMPATIBILITY_EXPEDIA)
+    dependsOn(patchSettingsPatch)
+
+    execute {
+        methodOf(STOREFRONT_FACTORY, "storefrontItems").filterObjectReturns("filterHome", "Ljava/util/List;")
     }
 }

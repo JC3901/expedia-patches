@@ -15,6 +15,10 @@ They:
   booking;
 - **hide sponsored content**: the advertisers' banners, videos, galleries and listings on the home screen, on hotel
   pages and in trip details;
+- **clean up the home screen**: Expedia's own promotions (credit card, refer a friend, One Key banners, the
+  incentive offer) and the travel insurance carousel;
+- **skip start-up nags**: onboarding screens, the location and notification prompts at start, and the "complete
+  your profile" sheet;
 - **take out the nags**: the Google Play rating prompt, the Play Store update prompt, the "Turn on notifications"
   banner and the Qualtrics surveys;
 - **a Patch settings screen inside the app** with a switch for each of these, so you can turn one off without
@@ -52,6 +56,9 @@ lists the patches you picked that can be switched on and off in the app:
 - Block tracking
 - Decline marketing consent (if you patched it in)
 - Hide sponsored content
+- Hide home promos
+- Hide insurance offers
+- Fewer start-up nags
 - Allow screenshots
 - Disable prompts
 - Hide surveys
@@ -81,8 +88,11 @@ which stay off even if you switch Block tracking off).
 | Remove microphone access | No | Removes the microphone permission. Voice features stop working. |
 | Remove calendar access | No | Removes calendar access. "Add to calendar" stops working. |
 | Hide sponsored content | Yes | Hides the ads on the home screen, on hotel and other product pages and in trip details. |
+| Hide home promos | Yes | Takes Expedia's own promotions off the home screen. |
+| Hide insurance offers | Yes | Takes the travel insurance carousel off the home screen. |
+| Fewer start-up nags | Yes | No onboarding screens, start-up location and notification prompts or "complete your profile" sheet. |
 | Allow screenshots | Yes | Allows screenshots and screen recording on the pages that block them. |
-| Disable prompts | Yes | No "Rate this app" prompt, no Play Store update prompt and no "Turn on notifications" banner. |
+| Disable prompts | Yes | No "Rate this app" prompts, no Play Store update prompt or banner and no "Turn on notifications" banner. |
 | Hide surveys | Yes | No Qualtrics feedback surveys. |
 
 The patches in the table with an in-app switch (all but the three permission patches) can be turned off in
@@ -138,17 +148,37 @@ Expedia shows ads for its advertisers (hotels, tourist boards, airlines, car ren
 This patch hides:
 
 - on the **home screen**: the sponsored banner (marquee), the video showcase, the partner gallery and the
-  sponsored multi-listing ad;
+  sponsored multi-listing ad. The cards are taken out of the home screen, so no gaps are left;
 - on **hotel and other product pages**: the sponsored travel carousel, the contextual carousel and the partner
   gallery. The page leaves these components out, as it does when Expedia switches them off;
 - in **trip details**: the partner gallery.
 
 Not yet: sponsored hotels inside the search results list (see [Not done yet](#not-done-yet)).
 
+### Hide home promos
+
+Takes these cards off the home screen: the Expedia credit card offer, refer a friend, the One Key loyalty banner,
+the "why book with us" carousel, the One Key account announcement and the sign-in card (you can still sign in
+from the Account tab). The incentive offer (a first-booking discount and the like) isn't shown either. Your
+trips, recent searches, recommendations and deals stay.
+
+### Hide insurance offers
+
+Takes the travel insurance carousel ("Protect your trip") off the home screen. Insurance offered during checkout
+is part of Expedia's checkout page and stays, so read that page carefully.
+
+### Fewer start-up nags
+
+- No onboarding screens (welcome and sign-in) when the app starts.
+- No "use your location" screen every few starts, and no location prompt when you come back to the app.
+- No notification permission prompt at start. To get notifications, allow them in Android's settings for the app.
+- No "complete your profile" sheet after you sign in.
+
 ### Disable prompts
 
-The Google Play "Rate this app" card never appears, the app doesn't check the Play Store for updates, and the
-"Turn on notifications" banner (shown again every 90 days) stays away. A patched app can't update from the Play
+The Google Play "Rate this app" card and the launch screen's own review dialog never appear, the app doesn't
+check the Play Store for updates and shows no "update recommended" banner, and the "Turn on notifications"
+banner (shown again every 90 days) stays away. A patched app can't update from the Play
 Store anyway; update by patching a newer version.
 
 ### Hide surveys

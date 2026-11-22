@@ -10,6 +10,8 @@ First release, for Expedia 2026.46.0.
 * Block tracking: AppsFlyer, Quantum Metric, Datadog, Firebase and Google Analytics, Crashlytics, Firebase Performance, Facebook app events, Google Engage
 * Decline marketing consent (off by default)
 * Hide sponsored content on the home screen, product pages and trip details
+* Hide home promos and Hide insurance offers
+* Fewer start-up nags: onboarding, location and notification prompts, profile sheet
 * Allow screenshots on checkout, payment and car rental pages
 * Disable prompts: rating, Play Store update and "Turn on notifications"
 * Hide surveys

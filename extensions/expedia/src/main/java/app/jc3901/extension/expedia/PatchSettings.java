@@ -50,7 +50,8 @@ public final class PatchSettings {
 
     /** The order of the switches on the screen. */
     private static final List<String> ORDER = java.util.Arrays.asList("block_tracking", "decline_marketing",
-            "hide_sponsored", "allow_screenshots", "disable_prompts", "hide_surveys");
+            "hide_sponsored", "hide_home_promos", "hide_insurance", "start_nags", "allow_screenshots",
+            "disable_prompts", "hide_surveys");
 
     static {
         addPatches(KEYS, null);
@@ -75,8 +76,12 @@ public final class PatchSettings {
 
     // ----- What the patched code calls -----
 
-    /** Whether the patch [key] is on. Patches are on until you switch them off. */
+    /**
+     * Whether the patch [key] is on: it was picked when patching, and isn't switched off.
+     * Patches are on until you switch them off.
+     */
     public static boolean on(String key) {
+        if (!KEYS.contains(key)) return false;
         synchronized (CACHE) {
             Boolean cached = CACHE.get(key);
             if (cached != null) return cached;
@@ -108,6 +113,52 @@ public final class PatchSettings {
     /** Whether a survey may show: never while "Hide surveys" is on. */
     public static boolean showSurveys(boolean show) {
         return !on("hide_surveys") && show;
+    }
+
+    /** Whether a prompt may show: never while "Disable prompts" is on. */
+    public static boolean allowPrompt(boolean show) {
+        return !on("disable_prompts") && show;
+    }
+
+    /** Whether a start-up screen or prompt may show: never while "Fewer start-up nags" is on. */
+    public static boolean allowStartNag(boolean show) {
+        return !on("start_nags") && show;
+    }
+
+    /** Whether the home screen's incentive offer was shown already: always, with "Hide home promos". */
+    public static boolean incentivesShown(boolean shown) {
+        return on("hide_home_promos") || shown;
+    }
+
+    /** Home screen cards that are promotions for Expedia's own products. */
+    private static final List<String> HOME_PROMOS = java.util.Arrays.asList(
+            "CreditCardPlacementItem", "ReferFriendCardItem", "OneKeyLoyaltyBannerItem", "ValuePropCarouselItem",
+            "OneIdentityPreAnnouncementBannerItem", "SignInPromptItem");
+    /** Home screen cards with advertisers' ads. */
+    private static final List<String> HOME_SPONSORED = java.util.Arrays.asList(
+            "SponsoredContentMultiListingAdItem", "SponsoredContentPartnerGalleryItem", "HomeVideoShowcaseItem",
+            "MarqueeItem");
+    /** The home screen's travel insurance carousel. */
+    private static final List<String> HOME_INSURANCE = java.util.Collections.singletonList(
+            "InsuranceProductCollectionCarousel");
+
+    /** The home screen's cards, without the ones the patches hide. */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static List filterHome(List items) {
+        if (items == null) return null;
+        boolean promos = on("hide_home_promos");
+        boolean sponsored = on("hide_sponsored");
+        boolean insurance = on("hide_insurance");
+        if (!promos && !sponsored && !insurance) return items;
+        List kept = new ArrayList(items.size());
+        for (Object item : items) {
+            String name = item == null ? "" : item.getClass().getSimpleName();
+            if (promos && HOME_PROMOS.contains(name)) continue;
+            if (sponsored && HOME_SPONSORED.contains(name)) continue;
+            if (insurance && HOME_INSURANCE.contains(name)) continue;
+            kept.add(item);
+        }
+        return kept;
     }
 
     /** Called when Expedia's Settings screen opens: adds the "Patch settings" button to it. */
@@ -177,12 +228,23 @@ public final class PatchSettings {
             case "hide_sponsored":
                 return new Texts("Hide sponsored content",
                         "Ads on the home screen, on hotel and other product pages, and in trip details.");
+            case "hide_home_promos":
+                return new Texts("Hide home promos",
+                        "Expedia's own promotions on the home screen: credit card offers, refer a friend, One Key "
+                                + "and app benefit banners, the sign-in card and the incentive offer.");
+            case "hide_insurance":
+                return new Texts("Hide insurance offers", "The travel insurance carousel on the home screen.");
+            case "start_nags":
+                return new Texts("Fewer start-up nags",
+                        "No onboarding screens, no location and notification permission prompts at start, and no "
+                                + "\"complete your profile\" sheet.");
             case "allow_screenshots":
                 return new Texts("Allow screenshots",
                         "Screenshots and screen recording on checkout, payment and car rental pages.");
             case "disable_prompts":
                 return new Texts("Disable prompts",
-                        "No \"Rate this app\" prompt, no Play Store update prompt and no \"Turn on notifications\" banner.");
+                        "No \"Rate this app\" prompts, no Play Store update prompt or banner and no \"Turn on "
+                                + "notifications\" banner.");
             case "hide_surveys":
                 return new Texts("Hide surveys", "No Qualtrics feedback surveys.");
             default:

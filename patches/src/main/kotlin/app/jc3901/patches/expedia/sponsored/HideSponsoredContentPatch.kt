@@ -5,7 +5,7 @@ import app.jc3901.patches.expedia.shared.addSetting
 import app.jc3901.patches.expedia.shared.filterBooleanReturns
 import app.jc3901.patches.expedia.shared.methodOf
 import app.jc3901.patches.expedia.shared.methodsOf
-import app.jc3901.patches.expedia.shared.patchSettingsPatch
+import app.jc3901.patches.expedia.shared.homeCardsPatch
 import app.jc3901.patches.expedia.shared.returnEarlyIfOn
 import app.morphe.patcher.patch.bytecodePatch
 
@@ -26,13 +26,14 @@ val hideSponsoredContentPatch = bytecodePatch(
     category("Shopping")
     compatibleWith(COMPATIBILITY_EXPEDIA)
 
-    dependsOn(patchSettingsPatch)
+    dependsOn(homeCardsPatch)
 
     execute {
         addSetting(KEY)
 
-        // Home screen: each ad block is drawn by its own composable. Returning before it starts
-        // its group leaves nothing in its place.
+        // Home screen: the ad cards are taken out of the home screen's list (homeCardsPatch), and
+        // each ad block's composable returns before it starts its group, in case one is drawn
+        // somewhere else.
         methodOf("${HOME_ADS}SponsoredContentMultiListingAdComposerKt;", "SponsoredContentMultiListingAdComposer")
             .returnEarlyIfOn(KEY)
         methodOf("${HOME_ADS}SponsoredContentVideoShowcaseComposerKt;", "SponsoredContentVideoShowcaseComposer")
