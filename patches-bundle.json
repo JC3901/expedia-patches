@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-22T22:05:00",
-  "description": "## 1.1.0 (2026-11-22)\n\n### New features\n\n* Hide home promos: credit card, refer a friend, One Key and \"why book with us\" banners, the sign-in card and the incentive offer\n* Hide insurance offers: the travel insurance carousel on the home screen\n* Fewer start-up nags: onboarding screens, start-up location and notification prompts, \"complete your profile\" sheet\n* Hide sponsored content also takes the ad cards out of the home screen, leaving no gaps\n* Disable prompts also covers the launch screen's review dialog and the \"update recommended\" banner\n* All of these have a switch in Patch settings (Account > Settings)\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
-  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.1.0.mpp",
+  "created_at": "2026-11-22T22:15:00",
+  "description": "## 1.2.0 (2026-11-22)\n\n### New features\n\n* Hide limited-time deals: the limited-time deals carousel on the home screen\n* Hide AI assistant banner: the AI trip planning assistant's banner on the home screen\n* Both have a switch in Patch settings (Account > Settings)\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
+  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "public_key": "icACFKX1FLex1bhL/9qq8NgIjKtAM8aH+qsXBgxLOjQ="
 }

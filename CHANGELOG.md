@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-11-22)
+
+### New features
+
+* Hide limited-time deals: the limited-time deals carousel on the home screen
+* Hide AI assistant banner: the AI trip planning assistant's banner on the home screen
+* Both have a switch in Patch settings (Account > Settings)
+
 ## 1.1.0 (2026-11-22)
 
 ### New features

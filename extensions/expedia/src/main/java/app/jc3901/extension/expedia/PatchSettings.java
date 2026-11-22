@@ -50,7 +50,7 @@ public final class PatchSettings {
 
     /** The order of the switches on the screen. */
     private static final List<String> ORDER = java.util.Arrays.asList("block_tracking", "decline_marketing",
-            "hide_sponsored", "hide_home_promos", "hide_insurance", "start_nags", "allow_screenshots",
+            "hide_sponsored", "hide_home_promos", "hide_insurance", "hide_lto_deals", "hide_ai_banner", "start_nags", "allow_screenshots",
             "disable_prompts", "hide_surveys");
 
     static {
@@ -142,6 +142,9 @@ public final class PatchSettings {
     private static final List<String> HOME_INSURANCE = java.util.Collections.singletonList(
             "InsuranceProductCollectionCarousel");
 
+    /** The home screen's AI trip assistant banner. */
+    private static final List<String> HOME_AI = java.util.Collections.singletonList("AIAgentEntryItem");
+
     /** The home screen's cards, without the ones the patches hide. */
     @SuppressWarnings({"rawtypes", "unchecked"})
     public static List filterHome(List items) {
@@ -149,13 +152,15 @@ public final class PatchSettings {
         boolean promos = on("hide_home_promos");
         boolean sponsored = on("hide_sponsored");
         boolean insurance = on("hide_insurance");
-        if (!promos && !sponsored && !insurance) return items;
+        boolean ai = on("hide_ai_banner");
+        if (!promos && !sponsored && !insurance && !ai) return items;
         List kept = new ArrayList(items.size());
         for (Object item : items) {
             String name = item == null ? "" : item.getClass().getSimpleName();
             if (promos && HOME_PROMOS.contains(name)) continue;
             if (sponsored && HOME_SPONSORED.contains(name)) continue;
             if (insurance && HOME_INSURANCE.contains(name)) continue;
+            if (ai && HOME_AI.contains(name)) continue;
             kept.add(item);
         }
         return kept;
@@ -234,6 +239,12 @@ public final class PatchSettings {
                                 + "and app benefit banners, the sign-in card and the incentive offer.");
             case "hide_insurance":
                 return new Texts("Hide insurance offers", "The travel insurance carousel on the home screen.");
+            case "hide_lto_deals":
+                return new Texts("Hide limited-time deals",
+                        "The limited-time deals carousel on the home screen (Black Friday and other sales).");
+            case "hide_ai_banner":
+                return new Texts("Hide AI assistant banner",
+                        "The AI trip planning assistant's banner on the home screen.");
             case "start_nags":
                 return new Texts("Fewer start-up nags",
                         "No onboarding screens, no location and notification permission prompts at start, and no "

@@ -16,7 +16,7 @@ They:
 - **hide sponsored content**: the advertisers' banners, videos, galleries and listings on the home screen, on hotel
   pages and in trip details;
 - **clean up the home screen**: Expedia's own promotions (credit card, refer a friend, One Key banners, the
-  incentive offer) and the travel insurance carousel;
+  incentive offer), the travel insurance carousel, the limited-time deals carousel and the AI assistant banner;
 - **skip start-up nags**: onboarding screens, the location and notification prompts at start, and the "complete
   your profile" sheet;
 - **take out the nags**: the Google Play rating prompt, the Play Store update prompt, the "Turn on notifications"
@@ -58,6 +58,8 @@ lists the patches you picked that can be switched on and off in the app:
 - Hide sponsored content
 - Hide home promos
 - Hide insurance offers
+- Hide limited-time deals
+- Hide AI assistant banner
 - Fewer start-up nags
 - Allow screenshots
 - Disable prompts
@@ -90,6 +92,8 @@ which stay off even if you switch Block tracking off).
 | Hide sponsored content | Yes | Hides the ads on the home screen, on hotel and other product pages and in trip details. |
 | Hide home promos | Yes | Takes Expedia's own promotions off the home screen. |
 | Hide insurance offers | Yes | Takes the travel insurance carousel off the home screen. |
+| Hide limited-time deals | Yes | Takes the limited-time deals carousel off the home screen. |
+| Hide AI assistant banner | Yes | Takes the AI trip planning assistant's banner off the home screen. |
 | Fewer start-up nags | Yes | No onboarding screens, start-up location and notification prompts or "complete your profile" sheet. |
 | Allow screenshots | Yes | Allows screenshots and screen recording on the pages that block them. |
 | Disable prompts | Yes | No "Rate this app" prompts, no Play Store update prompt or banner and no "Turn on notifications" banner. |
@@ -167,6 +171,15 @@ trips, recent searches, recommendations and deals stay.
 Takes the travel insurance carousel ("Protect your trip") off the home screen. Insurance offered during checkout
 is part of Expedia's checkout page and stays, so read that page carefully.
 
+### Hide limited-time deals
+
+Takes the limited-time deals carousel (Black Friday and other sales) off the home screen. Other deals and
+recommendations stay.
+
+### Hide AI assistant banner
+
+Takes the AI trip planning assistant's banner off the home screen.
+
 ### Fewer start-up nags
 
 - No onboarding screens (welcome and sign-in) when the app starts.
@@ -226,7 +239,7 @@ bundle (with the `MORPHE_SIGNING_KEY` repository secret), creates a GitHub relea
 To test a bundle against an APKM with the [Morphe CLI](https://github.com/MorpheApp/morphe-cli):
 
 ```bash
-java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.1.0.mpp -o expedia-patched.apk expedia.apkm
+java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.2.0.mpp -o expedia-patched.apk expedia.apkm
 ```
 
 ## Credits and licence
