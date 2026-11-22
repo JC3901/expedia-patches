@@ -16,6 +16,8 @@ import org.w3c.dom.Element
 /** Permissions that only serve advertising: the advertising ID and Android's ad services. */
 private val AD_PERMISSIONS = setOf(
     "com.google.android.gms.permission.AD_ID",
+    // The same, once GmsCore support has moved it to MicroG-RE.
+    "app.revanced.android.gms.permission.AD_ID",
     "android.permission.ACCESS_ADSERVICES_AD_ID",
     "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
     "android.permission.ACCESS_ADSERVICES_TOPICS",

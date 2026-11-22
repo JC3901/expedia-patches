@@ -21,6 +21,8 @@ They:
   your profile" sheet;
 - **take out the nags**: the Google Play rating prompt, the Play Store update prompt, the "Turn on notifications"
   banner and the Qualtrics surveys;
+- **sign in with Google through MicroG-RE**, which also brings back Maps and push notifications in the patched
+  app;
 - **a Patch settings screen inside the app** with a switch for each of these, so you can turn one off without
   patching again.
 
@@ -33,7 +35,9 @@ Works with Expedia **2026.46.0** on Android 10 or newer.
 
 ## Install
 
-1. Install Morphe Manager from [morphe.software](https://morphe.software).
+1. Install Morphe Manager from [morphe.software](https://morphe.software), and [**MicroG-RE**](https://github.com/MorpheApp/MicroG-RE/releases)
+   (the same one Morphe-patched YouTube uses). Open
+   MicroG-RE and add your Google account to it if you want to sign in to Expedia with Google.
 2. Add this repository as a patch source: open
    [this link](https://morphe.software/add-source?github=JC3901/expedia-patches) on your phone, or in Morphe
    Manager add `https://github.com/JC3901/expedia-patches` as a source.
@@ -198,13 +202,33 @@ Store anyway; update by patching a newer version.
 
 The app never shows Qualtrics feedback surveys ("How was your experience?") over its screens.
 
+## MicroG-RE (GmsCore support)
+
+A patched app is signed with a different key than Expedia's, so Google Play services won't serve it: Google
+sign-in, Google Maps and push notifications would fail. These patches therefore send everything the app asks of
+Google Play services to **MicroG-RE** instead, and MicroG-RE tells Google it is the real Expedia app (its package
+and original signature).
+
+This is built into every patch: it is always applied and isn't listed in Morphe Manager, so it can't be left out
+by mistake. What it does:
+
+- points the app's Google Play services calls, push messages (FCM) and permissions at MicroG-RE;
+- answers the app's "is genuine Google Play services installed?" check with yes;
+- adds Expedia's package name and original signature for MicroG-RE to present to Google;
+- keeps MicroG-RE's maps from crashing when the app sets the map type or style again (adapted from the
+  Booking.com patches);
+- shows "Install MicroG-RE to sign in with Google." when the app starts without MicroG-RE.
+
+**You need MicroG-RE installed.** Without it, Google sign-in, maps, push notifications and the "use my current
+location" search don't work (email sign-in and everything else still do).
+
+**Untested:** this hasn't been tried on a phone yet. The same approach makes Google sign-in work in the
+Booking.com patches, but Expedia uses Google's One Tap sign-in, which may behave differently. If sign-in with
+Google fails, use email sign-in and [open an issue](https://github.com/JC3901/expedia-patches/issues).
+
 ## Known limitations
 
-These come from the patched app being signed with a different key than Expedia's, not from the patches:
-
-- **Google sign-in and Facebook sign-in may not work.** Use email sign-in.
-- **Maps may be blank**, because Expedia's Google Maps key is tied to Expedia's own signature.
-- **Push notifications may not arrive**, for the same reason.
+- **Facebook sign-in may not work**, because Facebook checks the app's signature. Use email or Google.
 - **Google Pay** in checkout may not be offered.
 
 Expedia also runs anti-fraud checks that these patches leave on. A new install with a different signature might
@@ -239,13 +263,13 @@ bundle (with the `MORPHE_SIGNING_KEY` repository secret), creates a GitHub relea
 To test a bundle against an APKM with the [Morphe CLI](https://github.com/MorpheApp/morphe-cli):
 
 ```bash
-java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.2.0.mpp -o expedia-patched.apk expedia.apkm
+java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.3.0.mpp -o expedia-patched.apk expedia.apkm
 ```
 
 ## Credits and licence
 
-The structure of this project and a few helpers (`MethodLookup.kt`, the permissions and tracking manifest code)
-are adapted from [JoFSlash/morphe-patches](https://github.com/JoFSlash/morphe-patches), the Booking.com patches
+The structure of this project, a few helpers (`MethodLookup.kt`, `StringReplace.kt`, the permissions and tracking
+manifest code) and the GmsCore support (with its MicroG-RE maps fix) are adapted from [JoFSlash/morphe-patches](https://github.com/JoFSlash/morphe-patches), the Booking.com patches
 these are modelled on.
 
 GPLv3, see [LICENSE](LICENSE). Not affiliated with Expedia or with the Morphe project.

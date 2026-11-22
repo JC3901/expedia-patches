@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-11-22)
+
+### New features
+
+* MicroG-RE support, built into every patch: Google sign-in, Google Maps and push notifications go through MicroG-RE, which presents the patched app to Google as the real Expedia. Install MicroG-RE and add your Google account to it.
+* Keeps MicroG-RE's maps from crashing when the app sets the map type or style again
+* Shows a notice at start when MicroG-RE isn't installed
+
 ## 1.2.0 (2026-11-22)
 
 ### New features

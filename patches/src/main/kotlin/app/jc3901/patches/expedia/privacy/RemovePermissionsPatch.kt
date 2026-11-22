@@ -2,6 +2,7 @@
 
 package app.jc3901.patches.expedia.privacy
 
+import app.jc3901.patches.expedia.gms.gmsCoreSupportPatch
 import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.ResourcePatchContext
@@ -37,6 +38,8 @@ val removeUnneededPermissionsPatch = resourcePatch(
 ) {
     category("Privacy")
     compatibleWith(COMPATIBILITY_EXPEDIA)
+    // MicroG-RE support is part of every patch, so it can't be left out.
+    dependsOn(gmsCoreSupportPatch)
 
     execute {
         removePermissions(
@@ -60,6 +63,8 @@ val removeMicrophoneAccessPatch = resourcePatch(
 ) {
     category("Privacy")
     compatibleWith(COMPATIBILITY_EXPEDIA)
+    // MicroG-RE support is part of every patch, so it can't be left out.
+    dependsOn(gmsCoreSupportPatch)
 
     execute {
         removePermissions(setOf("android.permission.RECORD_AUDIO"))
@@ -74,6 +79,8 @@ val removeCalendarAccessPatch = resourcePatch(
 ) {
     category("Privacy")
     compatibleWith(COMPATIBILITY_EXPEDIA)
+    // MicroG-RE support is part of every patch, so it can't be left out.
+    dependsOn(gmsCoreSupportPatch)
 
     execute {
         removePermissions(setOf("android.permission.READ_CALENDAR", "android.permission.WRITE_CALENDAR"))

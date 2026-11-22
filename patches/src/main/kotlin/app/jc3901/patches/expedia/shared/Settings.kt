@@ -1,5 +1,6 @@
 package app.jc3901.patches.expedia.shared
 
+import app.jc3901.patches.expedia.gms.gmsCoreSupportPatch
 import app.jc3901.patches.expedia.shared.Constants.COMPATIBILITY_EXPEDIA
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
@@ -26,6 +27,8 @@ private const val SETTINGS_ACTIVITY = "Lcom/expedia/profile/settings/SettingsAct
 internal val patchSettingsPatch = bytecodePatch {
     compatibleWith(COMPATIBILITY_EXPEDIA)
     extendWith("extensions/expedia.mpe")
+    // MicroG-RE support is part of every patch, so it can't be left out.
+    dependsOn(gmsCoreSupportPatch)
 
     execute {
         methodOf(SETTINGS_ACTIVITY, "onCreate", listOf("Landroid/os/Bundle;"))
