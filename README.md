@@ -226,7 +226,7 @@ bundle (with the `MORPHE_SIGNING_KEY` repository secret), creates a GitHub relea
 To test a bundle against an APKM with the [Morphe CLI](https://github.com/MorpheApp/morphe-cli):
 
 ```bash
-java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.0.0.mpp -o expedia-patched.apk expedia.apkm
+java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.1.0.mpp -o expedia-patched.apk expedia.apkm
 ```
 
 ## Credits and licence

@@ -1,6 +1,17 @@
 # Changelog
 
-## [1.0.0](https://github.com/JC3901/expedia-patches/releases/tag/v1.0.0) (2026-11-22)
+## 1.1.0 (2026-11-22)
+
+### New features
+
+* Hide home promos: credit card, refer a friend, One Key and "why book with us" banners, the sign-in card and the incentive offer
+* Hide insurance offers: the travel insurance carousel on the home screen
+* Fewer start-up nags: onboarding screens, start-up location and notification prompts, "complete your profile" sheet
+* Hide sponsored content also takes the ad cards out of the home screen, leaving no gaps
+* Disable prompts also covers the launch screen's review dialog and the "update recommended" banner
+* All of these have a switch in Patch settings (Account > Settings)
+
+## 1.0.0 (2026-11-22)
 
 First release, for Expedia 2026.46.0.
 
@@ -10,8 +21,6 @@ First release, for Expedia 2026.46.0.
 * Block tracking: AppsFlyer, Quantum Metric, Datadog, Firebase and Google Analytics, Crashlytics, Firebase Performance, Facebook app events, Google Engage
 * Decline marketing consent (off by default)
 * Hide sponsored content on the home screen, product pages and trip details
-* Hide home promos and Hide insurance offers
-* Fewer start-up nags: onboarding, location and notification prompts, profile sheet
 * Allow screenshots on checkout, payment and car rental pages
 * Disable prompts: rating, Play Store update and "Turn on notifications"
 * Hide surveys

@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-11-22T22:00:00",
-  "description": "## 1.0.0 (2026-11-22)\n\nFirst release, for Expedia 2026.46.0.\n\n### New features\n\n* Patch settings: a screen in Account > Settings with a switch for each patch\n* Block tracking: AppsFlyer, Quantum Metric, Datadog, Firebase and Google Analytics, Crashlytics, Firebase Performance, Facebook app events, Google Engage\n* Decline marketing consent (off by default)\n* Hide sponsored content on the home screen, product pages and trip details\n* Hide home promos and Hide insurance offers\n* Fewer start-up nags: onboarding, location and notification prompts, profile sheet\n* Allow screenshots on checkout, payment and car rental pages\n* Disable prompts: rating, Play Store update and \"Turn on notifications\"\n* Hide surveys\n* Remove unneeded permissions, Remove microphone access (off by default), Remove calendar access (off by default)\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
-  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.0.0.mpp",
+  "created_at": "2026-11-22T22:05:00",
+  "description": "## 1.1.0 (2026-11-22)\n\n### New features\n\n* Hide home promos: credit card, refer a friend, One Key and \"why book with us\" banners, the sign-in card and the incentive offer\n* Hide insurance offers: the travel insurance carousel on the home screen\n* Fewer start-up nags: onboarding screens, start-up location and notification prompts, \"complete your profile\" sheet\n* Hide sponsored content also takes the ad cards out of the home screen, leaving no gaps\n* Disable prompts also covers the launch screen's review dialog and the \"update recommended\" banner\n* All of these have a switch in Patch settings (Account > Settings)\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
+  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "public_key": "icACFKX1FLex1bhL/9qq8NgIjKtAM8aH+qsXBgxLOjQ="
 }
