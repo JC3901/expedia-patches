@@ -14,7 +14,7 @@ They:
 - **allow screenshots** on checkout, payment and car rental pages, so you can keep your own copy of a price or a
   booking;
 - **hide sponsored content**: the advertisers' banners, videos, galleries and listings on the home screen, on hotel
-  pages and in trip details;
+  pages, in the Trips list and in trip details;
 - **clean up the home screen**: Expedia's own promotions (credit card, refer a friend, One Key banners, the
   incentive offer), the travel insurance carousel, the limited-time deals carousel and the AI assistant banner;
 - **skip start-up nags**: onboarding screens, the location and notification prompts at start, and the "complete
@@ -26,9 +26,9 @@ They:
 - **a Patch settings screen inside the app** with a switch for each of these, so you can turn one off without
   patching again.
 
-Works with Expedia **2026.46.0** on Android 10 or newer.
+Works with Expedia **2026.50.0** (recommended) and **2026.46.0**, on Android 10 or newer.
 
-> **Status: first release, tested by patching only.** Every patch applies to Expedia 2026.46.0 and the patched
+> **Status: tested by patching only.** Every patch applies to Expedia 2026.50.0 and 2026.46.0 and the patched
 > code has been checked, but the patched app hasn't been run on a phone yet. Before you rely on it for a real
 > booking, try it with your account and check that searching and checkout work. Please
 > [open an issue](https://github.com/JC3901/expedia-patches/issues) if something breaks.
@@ -41,9 +41,9 @@ Works with Expedia **2026.46.0** on Android 10 or newer.
 2. Add this repository as a patch source: open
    [this link](https://morphe.software/add-source?github=JC3901/expedia-patches) on your phone, or in Morphe
    Manager add `https://github.com/JC3901/expedia-patches` as a source.
-3. Download **Expedia 2026.46.0** as an **APKM** bundle from
-   [APKMirror](https://www.apkmirror.com/apk/expedia/expedia-hotels-flights-cars/) (pick the bundle, not a
-   single APK). Pick the file in Morphe Manager.
+3. Download **Expedia 2026.50.0** as an **APKM** bundle from
+   [APKMirror](https://www.apkmirror.com/apk/expedia/expedia-hotels-flights-cars/expedia-hotels-flights-cars-2026-50-0-release/)
+   (pick the **arm64-v8a** bundle, not a single APK). Pick the file in Morphe Manager.
 4. Morphe Manager patches with the patches that are on by default. To pick others, such as **Decline marketing
    consent**, first turn on Settings > **Expert mode** in Morphe Manager; you then choose the patches before
    patching.
@@ -93,7 +93,7 @@ which stay off even if you switch Block tracking off).
 | Remove unneeded permissions | Yes | Removes phone state access. |
 | Remove microphone access | No | Removes the microphone permission. Voice features stop working. |
 | Remove calendar access | No | Removes calendar access. "Add to calendar" stops working. |
-| Hide sponsored content | Yes | Hides the ads on the home screen, on hotel and other product pages and in trip details. |
+| Hide sponsored content | Yes | Hides the ads on the home screen, on hotel and other product pages, in the Trips list and in trip details. |
 | Hide home promos | Yes | Takes Expedia's own promotions off the home screen. |
 | Hide insurance offers | Yes | Takes the travel insurance carousel off the home screen. |
 | Hide limited-time deals | Yes | Takes the limited-time deals carousel off the home screen. |
@@ -146,8 +146,8 @@ removes `READ_PRIVILEGED_PHONE_STATE`, which a store app can never get anyway.
 
 ### Allow screenshots
 
-The web checkout, payments, flight checkout, activities checkout and car rental pages mark their window as
-secure, so screenshots and recordings come out black. The patch finds every place in the app that sets this flag
+The web checkout, payments, flight checkout, activities checkout and car rental pages, and (from 2026.50) the
+card verification (3-D Secure) screens, mark their window as secure, so screenshots and recordings come out black. The patch finds every place in the app that sets this flag
 and takes it out. Other window settings are left as they were.
 
 ### Hide sponsored content
@@ -159,6 +159,7 @@ This patch hides:
   sponsored multi-listing ad. The cards are taken out of the home screen, so no gaps are left;
 - on **hotel and other product pages**: the sponsored travel carousel, the contextual carousel and the partner
   gallery. The page leaves these components out, as it does when Expedia switches them off;
+- in the **Trips list**: the sponsored tile (new in Expedia 2026.50);
 - in **trip details**: the partner gallery.
 
 Not yet: sponsored hotels inside the search results list (see [Not done yet](#not-done-yet)).
@@ -265,7 +266,7 @@ bundle (with the `MORPHE_SIGNING_KEY` repository secret), creates a GitHub relea
 To test a bundle against an APKM with the [Morphe CLI](https://github.com/MorpheApp/morphe-cli):
 
 ```bash
-java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.3.1.mpp -o expedia-patched.apk expedia.apkm
+java -jar morphe-cli.jar patch --patches=patches/build/libs/patches-1.4.0.mpp -o expedia-patched.apk expedia.apkm
 ```
 
 ## Credits and licence

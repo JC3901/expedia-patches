@@ -232,7 +232,7 @@ public final class PatchSettings {
                         "\"No\" to the marketing (targeting) cookie question. Push notifications may stop.");
             case "hide_sponsored":
                 return new Texts("Hide sponsored content",
-                        "Ads on the home screen, on hotel and other product pages, and in trip details.");
+                        "Ads on the home screen, on hotel and other product pages, in the Trips list and in trip details.");
             case "hide_home_promos":
                 return new Texts("Hide home promos",
                         "Expedia's own promotions on the home screen: credit card offers, refer a friend, One Key "

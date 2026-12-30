@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 (2026-12-30)
+
+### New features
+
+* Supports Expedia 2026.50.0 (2026.46.0 still works). All patches apply to both.
+* Hide sponsored content also hides the new sponsored tile in the Trips list (Expedia 2026.50)
+* Allow screenshots also covers the new card verification (3-D Secure) screens in Expedia 2026.50
+
 ## 1.3.1 (2026-11-22)
 
 ### Bug fixes
