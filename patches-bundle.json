@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-30T22:30:00",
-  "description": "## 1.4.0 (2026-12-30)\n\n### New features\n\n* Supports Expedia 2026.50.0 (2026.46.0 still works). All patches apply to both.\n* Hide sponsored content also hides the new sponsored tile in the Trips list (Expedia 2026.50)\n* Allow screenshots also covers the new card verification (3-D Secure) screens in Expedia 2026.50\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
-  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.4.0.mpp",
+  "created_at": "2026-12-30T23:00:00",
+  "description": "## 1.5.0 (2026-12-30)\n\n### New features\n\n* Hide AI assistant (was Hide AI assistant banner): also takes out the AI trip planner banners in other pages and the AI \"property expert\" (banner, floating button and answer sheet) on hotel pages and in trip details\n* Block Expedia analytics: stops Expedia's own clickstream analytics and remote logs\n* Disable Live Updates: no check-in Live Updates notification on the lock screen and status bar (Expedia 2026.50+, Android 16), and removes the Live Updates permission\n* All three have a switch in Patch settings\n\nThe bundle is signed with this repository's key ([morphe-signing.pub](https://github.com/JC3901/expedia-patches/blob/main/morphe-signing.pub)).",
+  "download_url": "https://raw.githubusercontent.com/JC3901/expedia-patches/main/releases/patches-1.5.0.mpp",
   "signature_download_url": "",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "public_key": "icACFKX1FLex1bhL/9qq8NgIjKtAM8aH+qsXBgxLOjQ="
 }

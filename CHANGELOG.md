@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0 (2026-12-30)
+
+### New features
+
+* Hide AI assistant (was Hide AI assistant banner): also takes out the AI trip planner banners in other pages and the AI "property expert" (banner, floating button and answer sheet) on hotel pages and in trip details
+* Block Expedia analytics: stops Expedia's own clickstream analytics and remote logs
+* Disable Live Updates: no check-in Live Updates notification on the lock screen and status bar (Expedia 2026.50+, Android 16), and removes the Live Updates permission
+* All three have a switch in Patch settings
+
 ## 1.4.0 (2026-12-30)
 
 ### New features
